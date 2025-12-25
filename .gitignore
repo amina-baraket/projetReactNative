@@ -4,6 +4,9 @@ node_modules/
 # Android
 android/build/
 android/app/build/
+# Android cache & native build
+android/.gradle/
+android/app/.cxx/
 
 # IDE
 .idea/
