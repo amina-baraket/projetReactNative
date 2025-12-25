@@ -3,7 +3,9 @@ import type { ThemeColors } from '../../theme/colors';
 
 export const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: c.bg },
+    screen: { 
+      flex: 1,
+      backgroundColor: c.bg },
 
     content: {
       paddingHorizontal: 20,

@@ -49,4 +49,11 @@ export const makeStyles = (c: ThemeColors) =>
             color: c.primary,
             fontWeight: '700',
         },
+        errorText: {
+            color: c.danger,
+            fontSize: 14,
+            textAlign: 'center',
+            marginBottom: 16,
+            fontWeight: '500',
+        },
     });

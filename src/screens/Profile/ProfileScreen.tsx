@@ -3,15 +3,17 @@ import { View, Text, Image, TouchableOpacity } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import BottomTab from '../../components/BottomTab/BottomTab';
-import type { RootStackParamList } from '../../navigation/AppNavigator';
+import type { RootStackParamList } from '../../navigation/types';
 
 import { useTheme } from '../../theme/ThemeProvider';
+import { useAuth } from '../../theme/AuthContext';
 import { makeStyles } from './styles';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Profile'>;
 
 const ProfileScreen: React.FC<Props> = ({ navigation }) => {
   const { c, mode, toggle } = useTheme();
+  const { user, logout } = useAuth();
   const styles = makeStyles(c); // ✅ مهم
 
   return (
@@ -20,8 +22,8 @@ const ProfileScreen: React.FC<Props> = ({ navigation }) => {
 
       <View style={styles.center}>
         <Image source={require('../../assets/images/avatar.png')} style={styles.avatar} />
-        <Text style={styles.name}>Yudi</Text>
-        <Text style={styles.email}>yudi@email.com</Text>
+        <Text style={styles.name}>{user?.name || 'User'}</Text>
+        <Text style={styles.email}>{user?.email || 'user@email.com'}</Text>
 
         <View style={styles.card}>
           <View style={styles.row}>
@@ -39,7 +41,14 @@ const ProfileScreen: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.btnText}>Edit Profile</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={[styles.btn, styles.btnOutline]} activeOpacity={0.9}>
+        <TouchableOpacity
+          style={[styles.btn, styles.btnOutline]}
+          activeOpacity={0.9}
+          onPress={async () => {
+            await logout();
+            navigation.replace('Welcome');
+          }}
+        >
           <Text style={[styles.btnText, styles.btnOutlineText]}>Logout</Text>
         </TouchableOpacity>
 

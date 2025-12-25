@@ -11,6 +11,7 @@ import BottomTab from '../../components/BottomTab/BottomTab';
 
 import { RootStackParamList } from '../../navigation/types';
 import { useTheme } from '../../theme/ThemeProvider';
+import { useAuth } from '../../theme/AuthContext';
 import { makeStyles } from './styles';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
@@ -35,11 +36,11 @@ const DATA: CoffeeItem[] = [
     image: require('../../assets/images/Cafe2.png'),
   },
   {
-    id: '1',
-    title: 'Cappuccino',
-    subtitle: 'With Sugar',
-    price: 50,
-    rating: 4.8,
+    id: '3',
+    title: 'Espresso',
+    subtitle: 'Double Shot',
+    price: 45,
+    rating: 4.9,
     image: require('../../assets/images/Cafe1.png'),
   },
 ];
@@ -65,6 +66,7 @@ const OFFERS: CoffeeItem[] = [
 
 const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const { c } = useTheme();
+  const { user } = useAuth();
   const styles = makeStyles(c);
 
   const [activeCat, setActiveCat] = useState('Cappuccino');
@@ -82,7 +84,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         <HomeHeader
           location="Jakarta, Indonesia"
           greeting="Good morning,"
-          name="Yudi"
+          name={user?.name || "User"}
           avatar={require('../../assets/images/avatar.png')}
           onPressNotification={() => { }}
         />

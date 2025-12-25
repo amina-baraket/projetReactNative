@@ -10,9 +10,16 @@ export const makeStyles = (c: ThemeColors) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
+    disabledBtn: {
+      backgroundColor: c.muted,
+      opacity: 0.6,
+    },
     text: {
       color: '#FFFFFF',
       fontSize: 15,
       fontWeight: '900',
+    },
+    disabledText: {
+      color: c.subText,
     },
   });
